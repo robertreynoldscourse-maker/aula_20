@@ -1,0 +1,2 @@
+1) Para encontrar os outliers é necessário calcular primeiro os quartis
+2) Considera-se o IQR = Q3 - Q1
