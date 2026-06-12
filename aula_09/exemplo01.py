@@ -1,5 +1,6 @@
 import pandas as pd 
 import numpy as np
+import matplotlib.pyplot as plt
 
 # Obtendo os dados com PANDAS
 
@@ -143,3 +144,23 @@ try:
    
 except Exception as e:
     print(f'Erro ao calcular Outliers {e}')
+
+
+# MATPLOTLIB - VISUALIZAÇÃO DE DADOS
+try:
+    # Mostrando cidade com maiores roubos
+    plt.figure(figsize=(16,8))
+    df_roubo_vehiculo_outlier_superiores = (
+        df_roubo_vehiculo_outlier_superiores.sort_values(by='roubo_veiculo', 
+        ascending=True)
+        .head(10)
+        )
+    plt.barh(
+        df_roubo_vehiculo_outlier_superiores['munic'],#.head(5), 
+        df_roubo_vehiculo_outlier_superiores['roubo_veiculo'])#.head(5)) #barh
+    plt.xticks(rotation=45, ha='right')
+    plt.title('Municípios com Outliers Superiores em Roubo de Veículos')#, fontsize=14, fontweight='bold', pad=15)
+    plt.show()   
+
+except Exception as e:
+    print(f'Erro ao plotar gráfico: {e}')
